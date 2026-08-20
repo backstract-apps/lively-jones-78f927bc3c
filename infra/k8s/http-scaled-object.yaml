@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: lively-jones-78f927bc3c-scaler
+  namespace: apps-prod
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /eu-west-1-backstractelb-7fb5eb-coll-27c6a3c57b04451da2304cc1a7998dad/ # e.g. /infallible-naveen-... lively-jones-78f927bc3c/
+  scaleTargetRef:
+    name: lively-jones-78f927bc3c-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: lively-jones-78f927bc3c-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m

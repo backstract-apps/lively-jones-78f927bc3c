@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: lively-jones-78f927bc3c-srv
+  namespace: apps-prod
+spec:
+  selector:
+    app: lively-jones-78f927bc3c
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP
